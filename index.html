@@ -1,0 +1,176 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Reciclaje</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+        }
+        h4 {
+            text-align: right;
+        }
+        .material {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-top: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 6px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .total {
+            margin-top: 20px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .logo {
+   
+    margin: 0 auto 15px;
+    width: 50px;
+ 
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Reciclaje ♻️</h1>
+
+    <div class="material">
+        <h3>Aluminio <img src="img/aluminio.png" alt="Imagen de reciclaje" class="logo"></h3>
+        <label>Precio por kilo</label>
+        <input type="number" id="precioAluminio">
+        <label>Kilos</label>
+        <input type="number" id="kilosAluminio">
+        <h4 class=revista id="resultadoAluminio">total de aluminio: $0</h4>
+    </div>
+
+    <div class="material">
+        <h3>Plástico
+        <img src="img/plastico.png" alt="Imagen de reciclaje" class="logo"></h3>
+        <label>Precio por kilo</label>
+        <input type="number" id="precioPlastico">
+        <label>Kilos</label>
+        <input type="number" id="kilosPlastico">
+        <h4 class=revista id="resultadoplastico">total de plastico: $0</h4>
+    </div>
+
+    <div class="material">
+        <h3>Plástico Duro <img src="img/plasticoDuro.png" alt="Imagen de reciclaje" class="logo"></h3>
+        <label>Precio por kilo</label>
+        <input type="number" id="precioplasticoDuro">
+        <label>Kilos</label>
+        <input type="number" id="kilosplasticoDuro">
+        <h4 class=revista id="resultadoplasticoDuro">total de plastico Duro: $0</h4>
+    </div>
+
+    <div class="material">
+        <h3>Cartón <img src="img/carton.png" alt="Imagen de reciclaje" class="logo"></h3>
+        <label>Precio por kilo</label>
+        <input type="number" id="precioCarton">
+        <label>Kilos</label>
+        <input type="number" id="kilosCarton">
+        <h4 class=revista id="resultadocarton">total de carton: $0</h4>
+    </div>
+
+    <div class="material">
+        <h3>Chatarra <img src="img/chatarra.png" alt="Imagen de reciclaje" class="logo"></h3>
+        <label>Precio por kilo</label>
+        <input type="number" id="precioChatarra">
+        <label>Kilos</label>
+        <input type="number" id="kilosChatarra">
+        <h4 class=revista id="resultadoChatarra">total de chatarra: $0</h4>
+    </div>
+
+     <div class="material">
+        <h3>Revista <img src="img/revista.png" alt="Imagen de reciclaje" class="logo"></h3>
+        <label>Precio por kilo</label>
+        <input type="number" id="precioRevista">
+        <label>Kilos</label>
+        <input type="number" id="kilosRevista">
+        <h4 class=revista id="resultadoRevista">total de revista: $0</h4>
+    </div>
+
+    <button onclick="calcularTotal()">Calcular Total</button>
+
+    <div class="total" id="resultado">
+        Total: $0
+    </div>
+</div>
+
+<script>
+    function calcularTotal() {
+        const aluminio = 
+            (Number(precioAluminio.value) || 0) * 
+            (Number(kilosAluminio.value) || 0);
+
+        const plastico = 
+            (Number(precioPlastico.value) || 0) * 
+            (Number(kilosPlastico.value) || 0);
+
+        const carton = 
+            (Number(precioCarton.value) || 0) * 
+            (Number(kilosCarton.value) || 0);
+
+        const chatarra = 
+            (Number(precioChatarra.value) || 0) * 
+            (Number(kilosChatarra.value) || 0);
+
+        const revista = 
+            (Number(precioRevista.value) || 0) * 
+            (Number(kilosRevista.value) || 0);
+
+        const plasticoDuro = 
+            (Number(precioplasticoDuro.value) || 0) * 
+            (Number(kilosplasticoDuro.value) || 0);
+
+        const total = aluminio + plastico + carton + chatarra + revista + plasticoDuro;
+
+        document.getElementById("resultadoAluminio").innerText =
+            "Total de aluminio: $" + aluminio.toFixed(2);
+        document.getElementById("resultadoplastico").innerText =
+            "Total de plastico: $" + plastico.toFixed(2);
+        document.getElementById("resultadocarton").innerText =
+            "Total de carton: $" + carton.toFixed(2);
+        document.getElementById("resultadoChatarra").innerText =
+            "Total de chatarra: $" + chatarra.toFixed(2);
+        document.getElementById("resultadoRevista").innerText =
+            "Total de revista: $" + revista.toFixed(2);
+        document.getElementById("resultadoplasticoDuro").innerText =
+            "Total de Plastico Duro: $" + plasticoDuro.toFixed(2);
+
+
+        document.getElementById("resultado").innerText =
+            "Total: $" + total.toFixed(2);
+
+        
+    }
+</script>
+
+</body>
+</html>
